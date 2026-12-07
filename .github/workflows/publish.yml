@@ -47,7 +47,7 @@ jobs:
       - name: Verify version is not already published
         shell: bash
         run: |
-          URL="https://repo1.maven.org/maven2/com/github/iriya/pinyin4j/${GITHUB_REF_NAME#v}/pinyin4j-${GITHUB_REF_NAME#v}.jar"
+          URL="https://repo1.maven.org/maven2/io/github/iriya/pinyin4j/${GITHUB_REF_NAME#v}/pinyin4j-${GITHUB_REF_NAME#v}.jar"
           echo "Checking $URL"
           if curl --fail --silent --show-error --max-time 30 --output /dev/null "$URL"; then
             echo "::error::Version ${GITHUB_REF_NAME#v} is already published. Maven Central versions cannot be overwritten."

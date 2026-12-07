@@ -13,7 +13,7 @@ A Maven project converted from SourceForge pinyin4j 2.5.0. It converts Simplifie
 
 ```xml
 <dependency>
-    <groupId>com.github.iriya</groupId>
+    <groupId>io.github.iriya</groupId>
     <artifactId>pinyin4j</artifactId>
     <version>2.5.0</version>
 </dependency>
@@ -90,32 +90,6 @@ The script works as follows:
 4. Back up the original dictionary as `unicode_to_hanyu_pinyin.txt.bak.{timestamp}` before updating it.
 
 Downloaded files are cached in `scripts/.cache/`. Both the cache and backup files are excluded by `.gitignore`.
-
-## Publishing to Maven Central
-
-Releases are published by GitHub Actions when a version tag such as `v2.5.0` is pushed. The tag must match the `<version>` in `pom.xml`, and the version must not already exist on Maven Central.
-
-Before the first release, complete these one-time steps:
-
-1. Sign in to [Sonatype Central Portal](https://central.sonatype.com/) and verify the `com.github.iriya` namespace against the GitHub account `iriya`.
-2. Generate a Central Portal token; note its username and token/password.
-3. Generate a GPG key, export the ASCII-armored private key, note its passphrase, and publish the public key to a public keyserver.
-4. Add these secrets to the GitHub repository under Settings → Secrets and variables → Actions:
-   - `CENTRAL_USERNAME`
-   - `CENTRAL_TOKEN`
-   - `GPG_PRIVATE_KEY`
-   - `GPG_PASSPHRASE`
-
-To release:
-
-```bash
-git tag v2.5.0
-git push origin v2.5.0
-```
-
-The workflow validates the tag, checks that the version is not already published, builds the jar plus sources and javadoc jars, signs the artifacts with GPG, and uploads them through the Central Portal. First-time publications may require manual confirmation in Central Portal before the artifacts appear on Maven Central.
-
-The published jar contains `META-INF/LICENSE`, `META-INF/NOTICE`, and `META-INF/LGPL.txt`.
 
 ## License
 
