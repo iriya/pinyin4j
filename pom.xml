@@ -19,6 +19,13 @@
             <name>GNU General Public License, Version 3</name>
             <url>https://www.gnu.org/licenses/gpl-3.0.txt</url>
             <distribution>repo</distribution>
+            <comments>Applies to pinyin4j source code; see NOTICE.</comments>
+        </license>
+        <license>
+            <name>GNU Lesser General Public License, Version 2.1 or later</name>
+            <url>https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt</url>
+            <distribution>repo</distribution>
+            <comments>Applies to the bundled com.hp.hpl.sparta library; see NOTICE.</comments>
         </license>
     </licenses>
 
@@ -26,7 +33,7 @@
         <developer>
             <id>iriya</id>
             <name>iriya</name>
-            <email>iriyadays@gmaill.com</email>
+            <email>iriyadays@gmail.com</email>
             <url>https://github.com/iriya</url>
         </developer>
     </developers>
@@ -65,6 +72,38 @@
                     <target>8</target>
                     <encoding>UTF-8</encoding>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-license-files</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.outputDirectory}/META-INF</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.basedir}</directory>
+                                    <includes>
+                                        <include>LICENSE</include>
+                                        <include>NOTICE</include>
+                                    </includes>
+                                </resource>
+                                <resource>
+                                    <directory>${project.basedir}/src/main/java/com/hp/hpl/sparta/doc-files</directory>
+                                    <includes>
+                                        <include>LGPL.txt</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

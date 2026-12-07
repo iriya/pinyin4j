@@ -90,3 +90,7 @@ The script works as follows:
 4. Back up the original dictionary as `unicode_to_hanyu_pinyin.txt.bak.{timestamp}` before updating it.
 
 Downloaded files are cached in `scripts/.cache/`. Both the cache and backup files are excluded by `.gitignore`.
+
+## License
+
+The pinyin4j source is licensed under GPL v2 or later (this distribution uses GPL v3, see `LICENSE`). The bundled `com.hp.hpl.sparta` library remains under LGPL v2.1 or later, and the dictionary data is derived from the Unicode Unihan Database. See `NOTICE` for attribution and details.

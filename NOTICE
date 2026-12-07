@@ -1,0 +1,47 @@
+pinyin4j
+=======
+
+This distribution is a Maven conversion of pinyin4j 2.5.0, originally
+developed by Li Min (xmlerlimin@gmail.com) and available from
+http://sourceforge.net/projects/pinyin4j/.
+
+The pinyin4j source files are distributed under the GNU General Public
+License, version 2 or (at your option) any later version, as stated in
+their source headers. This distribution applies version 3 of the GNU
+General Public License; see the LICENSE file.
+
+Third-party components
+----------------------
+
+Sparta - an XML Parser, DOM, and XPath library
+Copyright (C) 2002 Hewlett-Packard Company
+Upstream: http://sparta-xml.sourceforge.net/
+
+The bundled Sparta source files under src/main/java/com/hp/hpl/sparta/
+are licensed under the GNU Lesser General Public License, version 2.1
+or (at your option) any later version. Their original copyright and
+license notices are retained verbatim. A copy of the license text is
+provided at:
+
+    src/main/java/com/hp/hpl/sparta/doc-files/LGPL.txt
+
+Unicode Unihan data
+-------------------
+
+The pinyin dictionary in src/main/resources/pinyindb/ is derived from
+the Unicode Unihan Database:
+
+    https://www.unicode.org/Public/UCD/latest/ucd/
+
+Unicode data is distributed under the Unicode License Agreement:
+
+    https://www.unicode.org/license.html
+
+The dictionary update script is scripts/update_pinyin_db.py.
+
+No warranty
+-----------
+
+All components are distributed WITHOUT ANY WARRANTY, without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the respective license texts for details.
