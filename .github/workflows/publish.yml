@@ -1,0 +1,64 @@
+name: Publish to Maven Central
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+env:
+  GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11 and Maven Central credentials
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: maven
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_TOKEN
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_TOKEN: ${{ secrets.CENTRAL_TOKEN }}
+
+      - name: Verify tag matches POM version
+        shell: bash
+        run: |
+          POM_VERSION=$(mvn -B -ntp help:evaluate -Dexpression=project.version -q -DforceStdout)
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          echo "POM version: $POM_VERSION"
+          echo "Tag version: $TAG_VERSION"
+          if [ "$POM_VERSION" != "$TAG_VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match POM version $POM_VERSION"
+            exit 1
+          fi
+
+      - name: Verify version is not already published
+        shell: bash
+        run: |
+          URL="https://repo1.maven.org/maven2/com/github/iriya/pinyin4j/${GITHUB_REF_NAME#v}/pinyin4j-${GITHUB_REF_NAME#v}.jar"
+          echo "Checking $URL"
+          if curl --fail --silent --show-error --max-time 30 --output /dev/null "$URL"; then
+            echo "::error::Version ${GITHUB_REF_NAME#v} is already published. Maven Central versions cannot be overwritten."
+            exit 1
+          fi
+
+      - name: Import GPG key
+        uses: crazy-max/ghaction-import-gpg@v6
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+
+      - name: Build, sign and publish
+        run: mvn -B -ntp deploy
